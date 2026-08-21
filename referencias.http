@@ -1,0 +1,175 @@
+
+### 
+GET http://localhost:3000/usuarios
+
+### 
+POST http://localhost:3000/usuarios
+Content-Type: application/json
+
+{
+    "nome": "Kayson Caetano",
+    "email": "kayson@example.com",
+    "senha": "1234",
+    "tipo": "almoxarife"
+}
+
+### 
+POST http://localhost:3000/usuarios
+Content-Type: application/json
+
+{
+    "nome": "GamesEdu",
+    "email": "edu@example.com",
+    "senha": "Olha_que_geometria",
+    "tipo": "almoxarifado"
+}
+
+### 
+PUT http://localhost:3000/usuarios/2
+Content-Type: application/json
+
+{
+    "nome": "GamesEdu Oficial",
+    "email": "edu@example.com",
+    "senha": "Olha_que_geometria_123"
+}
+
+### 
+DELETE http://localhost:3000/usuarios/10
+
+###
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+    "email": "kayson@example.com",
+    "senha": "1234"
+}
+
+###
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+    "email": "kayson@example.com",
+    "senha": "senha_errada"
+}
+
+###
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+    "email": "inexistente@example.com",
+    "senha": "1234"
+}
+
+###
+POST http://localhost:3000/logout
+
+###
+POST http://localhost:3000/produtos
+Content-Type: application/json
+
+{
+    "nome": "Chave de Fenda VDE Isolada 1000V",
+    "descricao": "Ferramenta de alta precisão para manutenção elétrica",
+    "tamanho": "15cm",
+    "peso": 0.25,
+    "caracteristicas_material": "Cabo emborrachado isolante VDE 1000V, haste de cromo-vanádio, ponta imantada",
+    "quantidade_atual": 15,
+    "estoque_minimo": 5
+}
+
+###
+POST http://localhost:3000/produtos
+Content-Type: application/json
+
+{
+    "nome": "Alicate Universal 8 polegadas",
+    "descricao": "Alicate multifunção para cortes e prensa de cabos",
+    "tamanho": "20cm",
+    "peso": 0.42,
+    "caracteristicas_material": "Cabo antiderrapante isolante, cabeça de aço forjado temperado",
+    "quantidade_atual": 8,
+    "estoque_minimo": 10
+}
+
+###
+GET http://localhost:3000/produtos
+
+###
+GET http://localhost:3000/produtos?busca=Isolada
+
+###
+GET http://localhost:3000/produtos?busca=imantada
+
+### 
+GET http://localhost:3000/produtos/1
+
+###
+GET http://localhost:3000/produtos/ordenados
+
+###
+PUT http://localhost:3000/produtos/1
+Content-Type: application/json
+
+{
+    "nome": "Chave de Fenda VDE Isolada 1000V Pro",
+    "descricao": "Ferramenta profissional reforçada para manutenção elétrica",
+    "tamanho": "18cm",
+    "peso": 0.28,
+    "caracteristicas_material": "Cabo ergométrico isolado 1000V, ponta estreita imantada",
+    "quantidade_atual": 15,
+    "estoque_minimo": 5
+}
+
+###
+DELETE http://localhost:3000/produtos/3
+
+###
+POST http://localhost:3000/movimentacoes
+Content-Type: application/json
+
+{
+    "produto_id": 1,
+    "usuario_id": 1,
+    "tipo": "entrada",
+    "quantidade": 10
+}
+
+###
+POST http://localhost:3000/movimentacoes
+Content-Type: application/json
+
+{
+    "produto_id": 1,
+    "usuario_id": 1,
+    "tipo": "saida",
+    "quantidade": 5
+}
+
+###
+POST http://localhost:3000/movimentacoes
+Content-Type: application/json
+
+{
+    "produto_id": 2,
+    "usuario_id": 1,
+    "tipo": "saida",
+    "quantidade": 3
+}
+
+###
+POST http://localhost:3000/movimentacoes
+Content-Type: application/json
+
+{
+    "produto_id": 2,
+    "usuario_id": 1,
+    "tipo": "saida",
+    "quantidade": 999
+}
+
+###
+GET http://localhost:3000/movimentacoes
